@@ -19,3 +19,9 @@ linters:
     # linter from reporting the same finding twice under two names.
     - exhaustruct
     - gomodguard
+  settings:
+    wrapcheck:
+      # echo.NewHTTPError builds the HTTP reply; it does not return an error
+      # from another package that needs context.
+      extra-ignore-sigs:
+        - github.com/labstack/echo/v5.NewHTTPError(
