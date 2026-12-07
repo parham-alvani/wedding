@@ -19,7 +19,7 @@
     "clean": "rimraf dist .astro node_modules"
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.14",
+    "@astrojs/node": "^11.1.15",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource/dancing-script": "^5.3.0",
     "@fontsource/vazirmatn": "^5.3.0",
@@ -29,7 +29,7 @@
     "@iconify-json/skill-icons": "^1.2.4",
     "@iconify-json/wpf": "^1.2.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "astro-icon": "^1.2.0",
     "mehr": "^2.0.1",
     "postcss": "^8.5.34",
@@ -38,6 +38,6 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9"
+    "@biomejs/biome": "^2.6.10"
   }
 }
