@@ -21,8 +21,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource/vazirmatn':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^5.3.1
+        version: 5.3.1
       '@iconify-json/fa-brands':
         specifier: ^1.2.2
         version: 1.2.2
@@ -510,8 +510,8 @@ packages:
   '@fontsource/dancing-script@5.3.0':
     resolution: {integrity: sha512-/FFbz4ZCNN+eG2a6phkZB41iKmyCC6rq2blA/kG9OFeI3/tpzLNazND1bBdEnogLhpfg7o4NfauTbEEYSpSUGg==}
 
-  '@fontsource/vazirmatn@5.3.0':
-    resolution: {integrity: sha512-XC/2yN2r5gwhFT3klSuWaqncODX2DOfRYfNmbyzgtWYxHxMC+tcoaX+tgggrm6hSkEgpR1TuSDEf1PiI91G7qg==}
+  '@fontsource/vazirmatn@5.3.1':
+    resolution: {integrity: sha512-FLDgsKsNRbybRT36LLUfHra3EOWqMM5ZFhnjEdZSmWmXtGq6k/ZtHqUhxQHu2ZajjSiQK9x/XGmtmk45dDkHqA==}
 
   '@iconify-json/fa-brands@1.2.2':
     resolution: {integrity: sha512-Aze0j7l95gmOLdeC4L+8MvvpN3+QmAVk9IuTJN170zYH5I7jS0jGSIMFsf0KE8vGbG8jPpXkmmDq7qQU8Rymnw==}
@@ -2174,7 +2174,7 @@ snapshots:
 
   '@fontsource/dancing-script@5.3.0': {}
 
-  '@fontsource/vazirmatn@5.3.0': {}
+  '@fontsource/vazirmatn@5.3.1': {}
 
   '@iconify-json/fa-brands@1.2.2':
     dependencies:
