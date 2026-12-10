@@ -6,10 +6,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/charmbracelet/bubbles/spinner"
-	"github.com/charmbracelet/bubbles/table"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/bubbles/v2/spinner"
+	"charm.land/bubbles/v2/table"
+	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 	"github.com/parham-alvani/wedding/wedback/internal/cmd/app"
 	"github.com/parham-alvani/wedding/wedback/internal/domain/model"
 	"github.com/parham-alvani/wedding/wedback/internal/domain/repository/guestrepo"
@@ -19,7 +19,10 @@ import (
 	"go.uber.org/fx"
 )
 
-const (
+// lipgloss.Color is a function in lipgloss v2, so the colors cannot be constants.
+//
+//nolint: gochecknoglobals
+var (
 	colorOrange     = lipgloss.Color("#FF8C00")
 	colorSoftOrange = lipgloss.Color("#FFB347")
 	colorDimText    = lipgloss.Color("#997040")
@@ -76,7 +79,7 @@ func (m guestsModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.width = msg.Width
 		m.height = msg.Height
 		m.table.SetHeight(max(m.height-10, 5)) //nolint: mnd
-	case tea.KeyMsg:
+	case tea.KeyPressMsg:
 		switch msg.String() {
 		case "q", "ctrl+c", "esc":
 			return m, tea.Quit
@@ -147,9 +150,9 @@ func (m guestsModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	return m, cmd
 }
 
-func (m guestsModel) View() string {
+func (m guestsModel) View() tea.View {
 	if m.isLoading {
-		return fmt.Sprintf("\n\n   %s Loading guests...\n\n", m.spinner.View())
+		return m.altScreen(fmt.Sprintf("\n\n   %s Loading guests...\n\n", m.spinner.View()))
 	}
 
 	summaryStyle := lipgloss.NewStyle().
@@ -161,9 +164,18 @@ func (m guestsModel) View() string {
 		Foreground(colorDimText).
 		Italic(true)
 
-	return m.table.View() + "\n" +
+	return m.altScreen(m.table.View() + "\n" +
 		summaryStyle.Render(m.summary) + "\n" +
-		helpStyle.Render("↑/↓ navigate • q quit")
+		helpStyle.Render("↑/↓ navigate • q quit"))
+}
+
+// altScreen shows content in the alternate screen, as tea.WithAltScreen did
+// in Bubble Tea v1.
+func (m guestsModel) altScreen(content string) tea.View {
+	v := tea.NewView(content)
+	v.AltScreen = true
+
+	return v
 }
 
 // filter applies the --waiting flag. Family guests count as attending without
@@ -255,7 +267,7 @@ func main(
 		summary:     "",
 	}
 
-	p := tea.NewProgram(dm, tea.WithAltScreen())
+	p := tea.NewProgram(dm)
 
 	lc.Append(
 		fx.StartHook(func(_ context.Context) error {

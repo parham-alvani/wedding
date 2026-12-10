@@ -6,9 +6,9 @@ import (
 	"strconv"
 	"strings"
 
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/huh"
-	"github.com/charmbracelet/lipgloss"
+	tea "charm.land/bubbletea/v2"
+	"charm.land/huh/v2"
+	"charm.land/lipgloss/v2"
 	"github.com/parham-alvani/wedding/wedback/internal/cmd/app"
 	"github.com/parham-alvani/wedding/wedback/internal/domain/model"
 	"github.com/parham-alvani/wedding/wedback/internal/domain/service"
@@ -37,8 +37,10 @@ var (
 	errCannotBeNegative        = errors.New("cannot be negative")
 )
 
-func weddingTheme() *huh.Theme {
-	t := huh.ThemeCharm()
+// weddingTheme is the Charm theme in the wedding colors. Huh detects the
+// terminal background and passes isDark.
+func weddingTheme(isDark bool) *huh.Styles {
+	t := huh.ThemeCharm(isDark)
 
 	orange := lipgloss.Color("#FF8C00")
 
@@ -149,8 +151,12 @@ func (gf *guestForm) build() *huh.Form { //nolint: funlen
 					return nil
 				}),
 		).Title("Family Details"),
-	).WithTheme(weddingTheme()).
-		WithProgramOptions(tea.WithAltScreen())
+	).WithTheme(huh.ThemeFunc(weddingTheme)).
+		WithViewHook(func(v tea.View) tea.View {
+			v.AltScreen = true
+
+			return v
+		})
 }
 
 func (gf *guestForm) numChildren() int {
