@@ -33,7 +33,7 @@
     "astro-icon": "^1.2.0",
     "mehr": "^2.0.1",
     "postcss": "^8.5.34",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.5",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
   },
