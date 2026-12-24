@@ -5,5 +5,7 @@ onlyBuiltDependencies:
 # rolldown's wasm32-wasi binding pins @emnapi/* to a 2.0 beta; we never run on wasm32.
 overrides:
   '@rolldown/binding-wasm32-wasi': '-'
-  # svgo 4 (through astro) asks for css-what 7; 8.1.0 fixes three advisories, and its only break is ESM-only.
-  'css-what@<8.1.0': '^8.1.0'
+  # svgo 4 (through astro) asks for css-select 6, which brings css-what 7 and domutils 3 with
+  # open advisories. css-select 7 only becomes ESM-only. Remove these when svgo moves.
+  'svgo>css-select': '^7.0.0'
+  'svgo>css-what': '^8.1.0'
