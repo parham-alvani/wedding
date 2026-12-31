@@ -34,7 +34,7 @@ jobs:
         uses: golangci/golangci-lint-action@v10
         with:
           working-directory: ./wedback
-          version: v2.15
+          version: v2.16
           args: --timeout=30m
 
   test:
